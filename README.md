@@ -30,3 +30,9 @@ curl http://localhost:8081/v1/embeddings -H "Content-Type: application/json" -d 
 
 ...
 ```
+
+# 5 - Its ready to use
+
+on http://localhost:8080 you should see something like this:
+
+![alt text](image.png)
