@@ -1,0 +1,24 @@
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+      - "${LLM_PORT:-8080}:8080"
+    volumes:
+      - ./models:/models:ro
+    command: -m /models/${LLM_MODEL_FILE} --host 0.0.0.0 --port 8080 -c ${LLM_CTX:-4096}
+    networks: [llm-net]
+    restart: unless-stopped
+
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    ports:
+      - "${EMBED_PORT:-8081}:8080"
+    volumes:
+      - ./models:/models:ro
+    command: -m /models/${EMBED_MODEL_FILE} --embeddings --host 0.0.0.0 --port 8080
+    networks: [llm-net]
+    restart: unless-stopped
+
+networks:
+  llm-net:
+    name: llm-net
